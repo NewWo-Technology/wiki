@@ -8,7 +8,7 @@ NewWo 各产品系列的对外公开资料仓库。
 ## 目录结构
 
 ```text
-newwo-wiki/
+wiki/
 ├─ README.md
 ├─ 耘光-YG/   # 智慧农业
 ├─ 联空-LK/   # 无人机整机
@@ -71,24 +71,32 @@ newwo-wiki/
 
 ## 协作与维护规范（内部协作者）
 
-### 分支权限说明
+### 分支结构与权限说明
 
-本仓库已开启 `main` 分支保护：
+本仓库按产品系列划分长期分支：
 
-- **`main` 分支**：仅 [@ScottHong1](https://github.com/ScottHong1) 可直接推送或合并 PR，禁止强制推送和删除分支。
-- **其他同事（Write 权限）**：可创建并推送功能分支、发起 Pull Request（PR），不可直接推送或合并到 `main`。
+| 分支 | 用途 | 权限与合入规则 |
+|---|---|---|
+| `main` | 对外正式发布主分支 | 已开启分支保护：仅 [@ScottHong1](https://github.com/ScottHong1) 可直接推送或合并 PR，禁止强推与删分支 |
+| `series/YG` | 耘光系列文档分支 | 接收 `YG` 系列 PR；审核后由 [@ScottHong1](https://github.com/ScottHong1) 统一汇总合入 `main` |
+| `series/LK` | 联空系列文档分支 | 接收 `LK` 系列 PR；审核后由 [@ScottHong1](https://github.com/ScottHong1) 统一汇总合入 `main` |
+| `series/KK` | 瞰空系列文档分支 | 接收 `KK` 系列 PR；审核后由 [@ScottHong1](https://github.com/ScottHong1) 统一汇总合入 `main` |
+| `series/SK` | 枢空系列文档分支 | 接收 `SK` 系列 PR；审核后由 [@ScottHong1](https://github.com/ScottHong1) 统一汇总合入 `main` |
+
+- **其他同事（Write 权限）**：请基于对应的 `series/*` 分支新建功能分支提交 PR（目标分支选对应的 `series/*`），不可直接推送或合并到 `main`。
 
 ### 使用方法：如何上传资料与提交 PR
 
 #### 方式一：GitHub 网页端上传 / 编辑（适合单文件、小改动）
 
-1. 打开对应的产品系列目录（例如 [`耘光-YG/`](耘光-YG)）。
-2. 点击右上角 **Add file** → **Create new file**（新建文档）或 **Upload files**（上传文件）；修改已有文件则打开文件后点击右上角编辑图标。
-3. 完成后在页面底部提交区域：
+1. 先在仓库左上角分支下拉框切换到对应的系列分支（例如 `series/YG`、`series/KK`）。
+2. 打开对应的产品系列目录（例如 [`耘光-YG/`](耘光-YG)）。
+3. 点击右上角 **Add file** → **Create new file**（新建文档）或 **Upload files**（上传文件）；修改已有文件则打开文件后点击右上角编辑图标。
+4. 完成后在页面底部提交区域：
    - 填写清晰的 Commit 标题（例如 `docs(YG): 新增 M100B 产品说明`）。
-   - 勾选 **`Create a new branch for this commit and start a pull request`**（由于 `main` 已受保护，请勿选择直接提交到 `main`）。
-4. 点击 **Propose changes** → 在 PR 页面补充修改说明 → 点击 **Create pull request**。
-5. 等待 [@ScottHong1](https://github.com/ScottHong1) 审核并合并到 `main`。
+   - 勾选 **`Create a new branch for this commit and start a pull request`**。
+5. 点击 **Propose changes** → 在 PR 页面确认 **`base: series/YG` ← `compare: 你的分支`**，补充修改说明 → 点击 **Create pull request**。
+6. 等待 [@ScottHong1](https://github.com/ScottHong1) 审核并合并。
 
 > 小技巧：在网页端想新建子目录（如 `耘光-YG/M100B-智能气象站/README.md`），点击 **Create new file** 后在文件名输入框直接输入带 `/` 的完整路径即可自动创建目录。
 
@@ -96,12 +104,13 @@ newwo-wiki/
 
 ```bash
 # 1. 克隆仓库（首次使用）
-git clone https://github.com/NewWo-Technology/newwo-wiki.git
-cd newwo-wiki
+git clone https://github.com/NewWo-Technology/wiki.git
+cd wiki
 
-# 2. 同步最新 main，并基于它新建分支（不要直接在 main 上改）
-git checkout main
-git pull origin main
+# 2. 切到对应系列分支并同步最新内容，再基于它新建功能分支（以 YG 为例）
+git fetch origin
+git checkout series/YG
+git pull origin series/YG
 git checkout -b docs/yg-m100b
 
 # 3. 按下方目录约定新增或修改文件后，暂存并提交
@@ -112,19 +121,19 @@ git commit -m "docs(YG): 新增 M100B 产品说明"
 git push -u origin docs/yg-m100b
 ```
 
-5. 打开仓库首页，点击顶部提示的 **Compare & pull request**（确认 `base: main` ← `compare: 你的分支`），填写改动摘要后点击 **Create pull request**。
+5. 打开仓库首页，点击顶部提示的 **Compare & pull request**（确认 **`base: series/YG` ← `compare: docs/yg-m100b`**），填写改动摘要后点击 **Create pull request**。
 6. 如审核有修改意见，直接在**同一本地分支**继续修改、`commit` 并 `git push`，PR 会自动更新。
 7. 合并后可清理本地已合并的分支：
 
 ```bash
-git checkout main
-git pull origin main
+git checkout series/YG
+git pull origin series/YG
 git branch -d docs/yg-m100b
 ```
 
 #### 方式三：无仓库写权限时
 
-点击仓库右上角 **Fork** 到个人账号下，在自己的 Fork 仓库里新建分支并修改，再向 `NewWo-Technology/newwo-wiki` 的 `main` 分支发起 Pull Request。
+点击仓库右上角 **Fork** 到个人账号下，在自己的 Fork 仓库里新建分支并修改，再向 `NewWo-Technology/wiki` 对应的 `series/*` 分支发起 Pull Request。
 
 ### 目录与文件命名约定
 
@@ -151,6 +160,7 @@ git branch -d docs/yg-m100b
   - `docs: ...` — 更新仓库级说明文档
   - `chore: ...` — 目录结构或仓库维护调整
 - **PR 提交前自查**：
+  - [ ] 目标分支已选对对应的 `series/*` 分支
   - [ ] 已确认不包含任何[内容红线](#内容红线)中禁止的内部敏感信息
   - [ ] 未直接提交大体积二进制文件（视频、大型 PDF、CAD/STEP 等）
   - [ ] 图片与外部下载链接可正常访问
